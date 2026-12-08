@@ -3,18 +3,14 @@
 Public home of [IC Studio](https://github.com/geniuskey/ic-studio-releases/releases) builds:
 a full-custom IC design environment (schematic, simulation, layout, DRC, LVS).
 
+[User guide](https://pages.euiyun.com/ic-studio/) · [한국어 가이드](https://pages.euiyun.com/ic-studio/ko/)
+
 ## Install
 
-Windows (PowerShell):
+The current public release, **v0.2.23**, is available for Windows x64. Run this in PowerShell:
 
 ```powershell
 irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
-```
-
-Linux:
-
-```sh
-curl -fsSL https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.sh | sh
 ```
 
 Every release lists the SHA-256 of each file in `SHA256SUMS`, which the installers and the

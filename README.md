@@ -7,7 +7,7 @@ a full-custom IC design environment (schematic, simulation, layout, DRC, LVS).
 
 ## Install
 
-The current public release, **v1.0.0**, is available for Windows x64. Run this in PowerShell:
+The current public release, **v0.2.24**, is available for Windows x64. Run this in PowerShell:
 
 ```powershell
 irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex

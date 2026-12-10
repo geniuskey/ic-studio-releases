@@ -1,6 +1,6 @@
 ---
 name: ic-studio
-description: Design and verify full-custom ICs with IC Studio through its MCP server (ic-studio tools) or its `ics` CLI. It covers writing schematics, SPICE simulation, layout from a schematic, routing, DRC, LVS, parasitic extraction and GDS/OASIS. Use it when the user works on an IC Studio project (a folder with ic-studio.json), asks to design, simulate, lay out or verify a transistor-level circuit (inverter, NAND, OTA, current mirror, SRAM cell, ...), or mentions IC Studio, `ics mcp` or the `ics` command.
+description: Design and verify full-custom ICs with IC Studio through its MCP server (ic-studio tools) or its `ics` CLI. It covers writing schematics, SPICE simulation, layout from a schematic, routing, DRC, LVS, parasitic extraction, GDS/OASIS, and reverse engineering existing GDS files into layer specs, rules and per-project design criteria. Use it when the user works on an IC Studio project (a folder with ic-studio.json), asks to design, simulate, lay out or verify a transistor-level circuit (inverter, NAND, OTA, current mirror, SRAM cell, ...), or mentions IC Studio, `ics mcp` or the `ics` command.
 ---
 
 # IC Studio
@@ -142,6 +142,29 @@ or differences.
 - `ngspice` is optional. If a run fails with "program not found", use the built-in backend
   and tell the user.
 - `run_signoff` runs the PDK's external KLayout, Calibre or netgen runsets, if any.
+
+## Reverse engineering existing GDS (platform builder)
+
+When the user wants to understand or document a company's existing hand-drawn GDS files (what
+each layer is for, the rules the drawings follow, how each project (과제) drew its layers), use
+the `platform_*` tools on a project (create one with `new_project` if needed):
+
+1. `platform_corpus_add` per project folder, with `label` = the project name (the folder name by
+   default) and `process` when the corpus mixes processes; then `platform_analyze`.
+2. `platform_layers` / `platform_layer`: the guessed role of every layer/datatype with evidence.
+   Record names, roles and descriptions with `platform_edit` (op `layer`, status `proposed`).
+   Company layer names and numbers are often known to the user: ask. Only the user confirms.
+3. `platform_rules` and `platform_check`: rules read off the drawings, checked back on them.
+4. `platform_projects`: the corpus project by project — per project the grid, density, width /
+   space floors and most drawn values per layer, and each criterion compared across the projects
+   with its trend (same, tighter, looser, varies). Write each project's notes with
+   `platform_edit` op `project` (`period`, `summary`, `criteria` = the criteria its layers were
+   designed by and why, `lessons` = what the next project should keep or change). The drawings
+   give the what; ask the user for the why.
+5. `platform_guide` (`lang: "ko"` for Korean) is the development guide with all of it;
+   `platform_export` writes it with the rule deck and layer map. `save_project` keeps the spec.
+
+Report values in µm as the tools give them, and say how sure each conclusion is.
 
 ## Live mode and files on disk
 

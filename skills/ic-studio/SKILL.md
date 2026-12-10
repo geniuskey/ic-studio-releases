@@ -160,7 +160,11 @@ the `platform_*` tools on a project (create one with `new_project` if needed):
    with its trend (same, tighter, looser, varies). Write each project's notes with
    `platform_edit` op `project` (`period`, `summary`, `criteria` = the criteria its layers were
    designed by and why, `lessons` = what the next project should keep or change). The drawings
-   give the what; ask the user for the why.
+   give the what; ask the user for the why. Then the next project's rules: `platform_edit` op
+   `adopt_criteria` with `pick` = `newest` (where the team ended up), `tightest`, `loosest` or a
+   project label (only criteria on layers in the spec; `replace: true` overwrites; each criterion
+   in `platform_projects` names its `rule_id` and `in_spec` rule). Check them with
+   `platform_check`, which counts violations per project.
 5. `platform_guide` (`lang: "ko"` for Korean) is the development guide with all of it;
    `platform_export` writes it with the rule deck and layer map. `save_project` keeps the spec.
 
